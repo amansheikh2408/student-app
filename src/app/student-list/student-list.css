@@ -1,0 +1,24 @@
+.highlight-row{
+    background-color: yellow;
+}
+body{
+    background-color: antiquewhite;
+}
+table{
+
+    width: 80%;
+    margin-top: 5%;
+}
+
+
+th{
+     background-color: cornsilk;
+}
+td,th{
+   padding: 10px; 
+}
+th{
+    font-weight: 400;
+    text-align: center;
+    background-color: antiquewhite;
+}

@@ -1,0 +1,70 @@
+<p>register works!</p>
+
+<H2>Register Form</H2>
+<div>
+    <form  [formGroup]="registerForm" (ngSubmit)="save()">
+       <label for="">Name:</label>
+       <input type="text"formControlName="name">
+       <div     *ngIf="registerForm.get('name')?.invalid && registerForm.get('name')?.touched">
+ <small *ngIf="registerForm.get('name')?.errors?.['required']" style="color: red;">
+    Name is required.
+  </small>
+
+  <small *ngIf="registerForm.get('name')?.errors?.['pattern']" style="color: red;">
+    Name must contain only letters.
+  </small>
+    
+       </div>
+       <div>
+        <label for="">Email:</label>
+        <input type="email" formControlName="email">
+
+        <div *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+
+           
+            <small *ngIf="registerForm.get('email')?.errors?.['required']" style="color: red;">
+                Email is required
+            </small>
+            <small *ngIf="registerForm.get('email')?.errors?.['email']" style="color: red;" >
+                invalid email format
+            </small>
+        </div>
+       </div>
+       <div>
+        <label for="">Age</label>
+        <input type="number" formControlName="age">
+        <div  *ngIf="registerForm.get('age')?.invalid && registerForm.get('age')?.touched">
+            <small *ngIf="registerForm.get('age')?.errors?.['required']" style="color: red;">age is Required</small>
+     
+            <small *ngIf="registerForm.get('age')?.errors?.['min']" style="color: red;">
+      Age will be greater than 18.
+    
+            </small>
+        </div>
+
+    
+       </div>
+       <div>
+  <label for="">Course</label>
+  <input type="text" formControlName="course" />
+
+  <div *ngIf="registerForm.get('course')?.invalid && registerForm.get('course')?.touched">
+    <small *ngIf="registerForm.get('course')?.errors?.['required']" style="color: red;">
+      Course is required.
+    </small>
+    <small *ngIf="registerForm.get('course')?.errors?.['pattern']" style="color: red;">
+      Course must contain only letters.
+    </small>
+  </div>
+</div>
+       
+       <button type="submit">Submit</button>
+    </form>
+</div>
+
+
+
+
+
+
+

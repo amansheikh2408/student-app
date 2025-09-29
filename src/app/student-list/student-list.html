@@ -1,0 +1,115 @@
+<!-- <p>student-list works!</p>
+
+
+   <h1>Student Data</h1> 
+   <hr>
+   <table style="border: 1px solid black;">
+    <thead>
+        <tr>
+            <th>Name</th>
+     
+            <th>email
+                <button (click)="toggleEmail()">
+                    {{showEmail()? 'hide : 'show}}
+                </button>
+            </th>
+      
+            <th>age</th>
+            
+            
+            <th>course</th>
+        </tr>
+    
+
+    </thead>
+    <tbody>
+
+        *ngFor(Student of students(); let i= index)
+        {
+            <tr key="{{i}}" class="{{student.age>25 ?'highlight-row': ''}}">
+<td>
+    {{student.name}}
+</td>
+             <td>
+                *ngIf (showEmail()){
+                    {{student.email}}
+                }*else{
+                    <i>email Hide</i>
+                }
+             </td>
+             *switch (student.course){
+                *case1('Angular'){
+                    Angular
+                }
+                
+                *case2('React'){
+                    react
+                }
+
+                *case3('Node.js'){
+                    node.js
+                }
+             }
+            </tr>
+        }
+
+    </tbody>
+   </table> -->
+
+<p>student-list works!</p>
+
+<h1>Student Data</h1>
+<hr />
+<br />
+
+<table  style="width: 100%; border: 1px solid black;">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>
+        Email
+        <button (click)="toggleEmail()">
+          {{ showEmail() ? 'Hide' : 'Show' }}
+        </button>
+      </th>
+      <th>Age</th>
+      <th>Course</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr
+      *ngFor="let student of students();
+       let i = index"
+      [class.highlight-row]="student.age > 25"
+    >
+      <td>{{ student.name }}</td>
+      <td>
+        <ng-container *ngIf="showEmail();
+         else hideEmail">
+          {{ student.email }}
+        </ng-container>
+        <ng-template #hideEmail>
+
+          <i>Email Hidden</i>
+        </ng-template>
+      </td>
+      <td>{{ student.age }}</td>
+      <td>
+        <ng-container [ngSwitch] ="student.course">
+
+          <span *ngSwitchCase="'Angular'">angular
+
+          </span>
+          <span *ngSwitchCase= "'React'">react
+
+          </span>
+          <span *ngSwitchCase=  "'Node.js'">node.js
+
+          </span>
+          <span *ngSwitchDefault>  
+            Other</span>
+        </ng-container>
+      </td>
+    </tr>
+  </tbody>
+</table>
